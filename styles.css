@@ -116,6 +116,39 @@ button { font: inherit; color: inherit; }
   mask-image: none;
 }
 .plate-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Page 3 flows into page 4 like water: below the full painting, its bottom edge is mirrored
+   (as a reflection would be), darkened and faded out, and page 4's sky fades in over it. */
+.p3-reflect {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 1920);
+  width: 100%;
+  height: calc(var(--u) * 220);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.p3-reflect i {
+  position: absolute;
+  inset: 0;
+  background: url(assets/p3-plate.webp) center bottom / 100% calc(var(--u) * 1344) no-repeat; /* squashed to 70% like a reflection */
+  transform: scaleY(-1);
+}
+.p3-reflect.sharp {
+  filter: brightness(0.9);
+  -webkit-mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.6) 10%, rgb(0 0 0 / 0.2) 24%, rgb(0 0 0 / 0) 38%);
+  mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.6) 10%, rgb(0 0 0 / 0.2) 24%, rgb(0 0 0 / 0) 38%);
+}
+.p3-reflect.soft {
+  filter: blur(calc(var(--u) * 7)) brightness(0.6);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.95), rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.15) 75%, rgb(0 0 0 / 0) 100%);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.95), rgb(0 0 0 / 0.55) 40%, rgb(0 0 0 / 0.15) 75%, rgb(0 0 0 / 0) 100%);
+}
+/* page 4's sky arrives over the reflection */
+.p4 .plate {
+  --fade-top: rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.043) 1.432%, rgb(0 0 0 / 0.156) 2.865%, rgb(0 0 0 / 0.316) 4.297%, rgb(0 0 0 / 0.5) 5.729%, rgb(0 0 0 / 0.684) 7.161%, rgb(0 0 0 / 0.844) 8.594%, rgb(0 0 0 / 0.957) 10.026%, #000 11.458%;
+}
 div.plate { overflow: hidden; } /* keeps swaying details and candle light inside their page */
 
 /* Lazy images stay invisible until decoded, so no alt text or half image flashes. */
