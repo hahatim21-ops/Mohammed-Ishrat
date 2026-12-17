@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding of Mohammed &amp; Ishrat</title>
+<meta name="description" content="30th December &amp; 2nd January">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0e26">
+
+<!-- Link preview (WhatsApp, iMessage, etc.).
+     REPLACE https://YOUR-DOMAIN.example with the final address of the site before sending the link.
+     og:image must be an absolute URL or WhatsApp will not show the picture. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Wedding of Mohammed &amp; Ishrat">
+<meta property="og:description" content="30th December &amp; 2nd January">
+<meta property="og:url" content="https://YOUR-DOMAIN.example/">
+<meta property="og:image" content="https://YOUR-DOMAIN.example/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Wedding of Mohammed &amp; Ishrat">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Only what the gates, page 2 and page 3 need. Everything else loads later. -->
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/p1-gate-frame.webp" as="image">
+<link rel="preload" href="assets/p1-gate-door-left.webp" as="image">
+<link rel="preload" href="assets/p1-gate-door-right.webp" as="image">
+<link rel="preload" href="assets/p1-gate-view.webp" as="image">
+<link rel="preload" href="assets/p2-plate.webp" as="image">
+<link rel="preload" href="assets/p2-lantern.webp" as="image">
+<link rel="preload" href="assets/lantern-sun.webp" as="image">
+<link rel="preload" href="assets/p3-plate.webp" as="image">
+<link rel="preload" href="assets/p3-kicker.webp" as="image">
+<link rel="preload" href="assets/p3-names.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="loader" id="loader" role="status" aria-label="Loading">
+  <div class="loader-lantern"><img src="assets/lantern-sun.webp" alt="" width="400" height="440"></div>
+</div>
+
+<div class="strip" id="strip">
+
+  <!-- Fixed-feeling sky layer: small lanterns and gold dust. Sticky inside the strip so it sits between plates and text. -->
+  <div class="fx" id="fx" aria-hidden="true"><canvas id="dust"></canvas></div>
+
+  <!-- ============ Intro stage: gates and page 2. Removed once page 3 is reached. ============ -->
+  <div class="stage" id="stage">
+    <div class="p2-hole" id="p2hole">
+      <div class="cover p2-box" id="p2box"><img class="fill" src="assets/p2-plate.webp" alt="" width="1080" height="1920"></div>
+    </div>
+
+    <div class="bloom" id="bloom" aria-hidden="true"></div>
+
+    <div class="cover lantern-layer" id="lanternLayer">
+      <div class="lantern-fly" id="lanternFly">
+        <div class="lantern-glow"></div>
+        <img class="lf-p2" src="assets/p2-lantern.webp" alt="" width="137" height="190">
+        <img class="lf-sun" src="assets/lantern-sun.webp" alt="" width="400" height="440">
+      </div>
+    </div>
+
+    <div class="cover lantern-ui" id="lanternUI">
+      <button class="tap lantern-btn" id="lanternBtn" type="button" aria-labelledby="lanternHint" disabled></button>
+      <p class="hint lantern-hint" id="lanternHint"><span>Tap the lantern</span></p>
+    </div>
+
+    <div class="cover gate" id="gate">
+      <div class="gate-zoom" id="gateZoom">
+        <img class="fill gate-view" id="gateView" src="assets/p1-gate-view.webp" alt="" width="941" height="1672">
+        <div class="spill" id="spill"></div>
+        <div class="doors">
+          <div class="door door-l" id="doorL">
+            <img class="fill" src="assets/p1-gate-door-left.webp" alt="" width="941" height="1672">
+            <img class="fill shade" src="assets/p1-gate-door-left.webp" alt="" width="941" height="1672">
+            <img class="fill patch" src="assets/p1-gate-door-left.webp" alt="" width="941" height="1672">
+          </div>
+          <div class="door door-r" id="doorR">
+            <img class="fill" src="assets/p1-gate-door-right.webp" alt="" width="941" height="1672">
+            <img class="fill shade" src="assets/p1-gate-door-right.webp" alt="" width="941" height="1672">
+            <img class="fill patch" src="assets/p1-gate-door-right.webp" alt="" width="941" height="1672">
+          </div>
+        </div>
+        <div class="seam" id="seam"></div>
+        <img class="fill frame" src="assets/p1-gate-frame.webp" alt="" width="941" height="1672">
+        <div class="flicker fl-l"></div>
+        <div class="flicker fl-r"></div>
+        <div class="seal-glow" id="sealGlow"></div>
+        <div class="flecks" id="flecks"></div>
+      </div>
+      <button class="tap seal-btn" id="sealBtn" type="button" aria-labelledby="sealHint" disabled></button>
+      <p class="hint seal-hint" id="sealHint"><span>Tap the seal to open</span></p>
+    </div>
+  </div>
+
+  <!-- ============ The scrolling strip: pages 3 to 9 ============ -->
+  <main id="pages" inert>
+
+    <section class="page p3" id="p3" aria-label="The wedding of Mohammed &amp; Ishrat">
+      <img class="plate" id="p3plate" src="assets/p3-plate.webp" alt="" width="1080" height="1920">
+      <img class="t" id="p3kicker" src="assets/p3-kicker.webp" style="--x:320;--y:605;--w:445;--h:60" width="445" height="60" alt="THE WEDDING OF">
+      <div class="lw-wrap" style="--x:45;--y:710;--w:980;--h:215">
+        <img class="t-fill lw" id="p3names" src="assets/p3-names.webp" width="980" height="215" alt="Mohammed &amp; Ishrat">
+        <div class="glint" style="--glint:url(assets/p3-names.webp)"><i></i></div>
+      </div>
+    </section>
+
+    <section class="page p4" id="p4" aria-label="Blessings">
+      <div class="plate"><img class="plate-img" src="assets/p4-plate.webp" alt="" width="1080" height="1920" fetchpriority="low"></div>
+      <img class="t lazy rv" data-src="assets/p4-bismillah.webp" style="--x:315;--y:75;--w:450;--h:115" width="450" height="115" lang="ar" alt="بسم الله الرحمن الرحيم">
+      <img class="t lazy rv" data-src="assets/p4-blessing-1.webp" style="--x:205;--y:205;--w:670;--h:135" width="670" height="135" alt="IN THE NAME OF ALLAH, HIS BELOVED PROPHET MUHAMMAD SALLALLAHU TA'ALA ALAIHI WA SALLAM">
+      <img class="t lazy rv" data-src="assets/p4-blessing-2.webp" style="--x:205;--y:385;--w:670;--h:135" width="670" height="135" alt="WITH THE BLESSINGS OF HUZOOR GAUS-E-PAAK, HUZOOR GAREEB NAWAZ, HUZOOR TAJ-USH-SHARIAH">
+      <img class="t lazy rv" data-src="assets/p4-grandparents-1.webp" style="--x:210;--y:585;--w:635;--h:195" width="635" height="195" alt="WITH THE BLESSINGS OF DADA DADI LATE MR. MOHAMMED HUSSAIN &amp; MRS. ZUBEDA KHERADIA">
+      <img class="t lazy rv" data-src="assets/p4-grandparents-2.webp" style="--x:210;--y:832;--w:635;--h:143" width="635" height="143" alt="NANA NANI MR. MOHAMMED &amp; LATE MRS. ABIDA DOSSA">
+    </section>
+
+    <section class="page p5" id="p5" aria-label="Invitation">
+      <div class="plate"><img class="plate-img lazy" data-src="assets/p5-plate.webp" alt="" width="1080" height="1920"></div>
+      <img class="t lazy rv" data-src="assets/p5-invite.webp" style="--x:185;--y:235;--w:710;--h:105" width="710" height="105" alt="WE CORDIALLY INVITE YOU TO THE WEDDING OF">
+      <div class="lw-wrap rv" data-lw style="--x:180;--y:385;--w:700;--h:240">
+        <img class="t-fill lw lazy" data-src="assets/p5-groom.webp" width="700" height="240" alt="Mohammed">
+        <div class="glint" style="--glint:url(assets/p5-groom.webp)"><i></i></div>
+      </div>
+      <img class="t lazy rv" data-src="assets/p5-groom-parents.webp" style="--x:150;--y:640;--w:750;--h:45" width="750" height="45" alt="( S/O TEHSEEN &amp; HAROON RASHID KHERADIA )">
+      <div class="lw-wrap rv" data-lw style="--x:685;--y:700;--w:100;--h:125">
+        <img class="t-fill lw lazy" data-src="assets/p5-ampersand.webp" width="100" height="125" alt="&amp;">
+      </div>
+      <div class="lw-wrap rv" data-lw style="--x:285;--y:825;--w:465;--h:275">
+        <img class="t-fill lw lazy" data-src="assets/p5-bride.webp" width="465" height="275" alt="Ishrat">
+        <div class="glint" style="--glint:url(assets/p5-bride.webp)"><i></i></div>
+      </div>
+      <img class="t lazy rv" data-src="assets/p5-bride-parents.webp" style="--x:205;--y:1120;--w:635;--h:45" width="635" height="45" alt="( D/O MAIMOONA &amp; SOAEB MOTIWALA )">
+    </section>
+
+    <section class="page p6" id="p6" aria-label="The dates">
+      <div class="plate"><img class="plate-img lazy" data-src="assets/p6-plate.webp" alt="" width="1080" height="1920"></div>
+      <div class="dates-glow" id="datesGlow" aria-hidden="true"></div>
+      <img class="t lazy dates" id="dates" data-src="assets/p6-dates.webp" style="--x:265;--y:505;--w:615;--h:495" width="615" height="495" alt="30th December &amp; 2nd January" aria-hidden="true" tabindex="-1">
+      <div class="p6-lantern" id="p6Lantern" aria-hidden="true">
+        <div class="lantern-glow"></div>
+        <img class="lazy" data-src="assets/lantern-flower.webp" alt="" width="440" height="500">
+      </div>
+      <button class="tap p6-btn" id="p6Btn" type="button" aria-labelledby="p6Hint"></button>
+      <p class="hint p6-hint" id="p6Hint"><span>Tap the lantern to reveal the dates</span></p>
+    </section>
+
+    <section class="page p7" id="p7" aria-label="Nikah">
+      <div class="plate"><img class="plate-img lazy" data-src="assets/p7-plate.webp" alt="" width="1080" height="1920"></div>
+      <img class="t lazy rv" data-src="assets/p7-title.webp" style="--x:380;--y:280;--w:575;--h:285" width="575" height="285" alt="Nikah">
+      <img class="t lazy rv" data-src="assets/p7-date.webp" style="--x:320;--y:590;--w:625;--h:115" width="625" height="115" alt="30TH DECEMBER">
+      <img class="t lazy rv" data-src="assets/p7-time.webp" style="--x:345;--y:740;--w:545;--h:55" width="545" height="55" alt="AFTER NAMAZ E ISHA">
+      <img class="t lazy rv" data-src="assets/p7-at.webp" style="--x:565;--y:825;--w:85;--h:50" width="85" height="50" alt="AT">
+      <img class="t lazy rv" id="p7venue" data-src="assets/p7-venue.webp" style="--x:250;--y:888;--w:715;--h:57" width="715" height="57" alt="BURJ QADRI MASJID , AGRIPADA">
+      <div class="loc-row rv" style="--cx:608;--cy:1035">
+        <a class="loc" id="nikahLoc" href="#" target="_blank" rel="noopener" aria-describedby="p7venue">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c-3.9 0-7 3-7 6.9 0 5.1 6.3 12.1 6.6 12.4.2.2.6.2.8 0 .3-.3 6.6-7.3 6.6-12.4 0-3.9-3.1-6.9-7-6.9zm0 9.6a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>
+          <span>Tap for location</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="page p8" id="p8" aria-label="Walima">
+      <div class="plate"><img class="plate-img lazy" data-src="assets/p8-plate.webp" alt="" width="1080" height="1920"></div>
+      <img class="t lazy rv" data-src="assets/p8-title.webp" style="--x:400;--y:250;--w:570;--h:275" width="570" height="275" alt="Walima">
+      <img class="t lazy rv" data-src="assets/p8-date.webp" style="--x:310;--y:578;--w:460;--h:127" width="460" height="127" alt="2nd January">
+      <img class="t lazy rv" data-src="assets/p8-time.webp" style="--x:275;--y:755;--w:530;--h:60" width="530" height="60" alt="8:00 PM ONWARDS">
+      <img class="t lazy rv" data-src="assets/p8-at.webp" style="--x:485;--y:872;--w:110;--h:68" width="110" height="68" alt="AT,">
+      <img class="t lazy rv" id="p8venue" data-src="assets/p8-venue.webp" style="--x:228;--y:955;--w:627;--h:65" width="627" height="65" alt="HUME HIGH SCHOOL">
+      <div class="loc-row rv" style="--cx:540;--cy:1095">
+        <a class="loc" id="walimaLoc" href="#" target="_blank" rel="noopener" aria-describedby="p8venue">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c-3.9 0-7 3-7 6.9 0 5.1 6.3 12.1 6.6 12.4.2.2.6.2.8 0 .3-.3 6.6-7.3 6.6-12.4 0-3.9-3.1-6.9-7-6.9zm0 9.6a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>
+          <span>Tap for location</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="page p9" id="p9" aria-label="Regards">
+      <div class="plate"><img class="plate-img lazy" data-src="assets/p9-plate.webp" alt="" width="1080" height="1920"></div>
+      <img class="t lazy rv" data-src="assets/p9-regards.webp" style="--x:440;--y:425;--w:255;--h:60" width="255" height="60" alt="REGARDS,">
+      <img class="t lazy rv" data-src="assets/p9-families.webp" style="--x:95;--y:505;--w:935;--h:190" width="935" height="190" alt="Kheradia's &amp; Motiwala's">
+      <div class="countdown rv" id="countdown" role="timer" aria-atomic="true">
+        <p class="cd-head" id="cdHead">Until the Nikah</p>
+        <div class="cd-cols" id="cdCols">
+          <div class="cd-col"><span class="cd-num" data-k="d">00</span><span class="cd-lab">Days</span></div>
+          <div class="cd-col"><span class="cd-num" data-k="h">00</span><span class="cd-lab">Hours</span></div>
+          <div class="cd-col"><span class="cd-num" data-k="m">00</span><span class="cd-lab">Minutes</span></div>
+          <div class="cd-col"><span class="cd-num" data-k="s">00</span><span class="cd-lab">Seconds</span></div>
+        </div>
+      </div>
+      <img class="t lazy rv" data-src="assets/p9-credit.webp" style="--x:130;--y:1220;--w:285;--h:40" width="285" height="40" alt="@BESPOKEDESIGNS._">
+    </section>
+
+  </main>
+</div>
+
+<!-- Fixed controls, kept inside the strip's column -->
+<div class="uicol">
+  <button class="mute" id="mute" type="button" aria-label="Mute music" aria-pressed="false" hidden>
+    <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path class="w" d="M14.6 9.2a4 4 0 0 1 0 5.6M16.9 7a7.2 7.2 0 0 1 0 10"/></svg>
+    <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path class="w" d="M15 9.5l5 5M20 9.5l-5 5"/></svg>
+  </button>
+  <div class="scroll-cue" id="scrollCue" aria-hidden="true" hidden><span>Scroll</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></div>
+</div>
+
+<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

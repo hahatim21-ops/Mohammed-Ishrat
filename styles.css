@@ -1,0 +1,649 @@
+/* ==========================================================================
+   The Wedding of Mohammed & Ishrat
+   Every size and position is in strip units: 1u = 1/1080 of the strip width.
+   ========================================================================== */
+
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
+
+:root {
+  --ivory: #fff8ec;
+  --gold: #d9a441;
+  --navy: #0a0e26;
+  --plum: #2a1638;
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+  --stripW: min(100vw, 56.25svh);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--navy);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html.locked { overflow: hidden; }
+html.locked body { overflow: hidden; touch-action: none; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: transparent;
+  color: var(--ivory);
+  font-family: var(--serif);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img { display: block; }
+button { font: inherit; color: inherit; }
+
+/* Desktop: very dark navy either side with a soft, dim glow behind the column. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 75% at 50% 45%, rgba(64, 48, 118, 0.30), rgba(64, 48, 118, 0) 70%),
+    radial-gradient(ellipse 40% 50% at 50% 70%, rgba(217, 164, 65, 0.06), rgba(217, 164, 65, 0) 70%),
+    var(--navy);
+}
+
+/* ---------- Loader ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  transition: opacity 0.7s ease;
+}
+.loader.gone { opacity: 0; pointer-events: none; }
+.loader-lantern {
+  position: relative;
+  width: 44px;
+  height: 48px;
+  animation: loaderBreath 2.4s ease-in-out infinite;
+}
+.loader-lantern::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 120, 0.45), rgba(255, 200, 120, 0) 65%);
+}
+.loader-lantern img { position: relative; width: 100%; height: 100%; }
+@keyframes loaderBreath { 50% { transform: translateY(-6px); opacity: 0.8; } }
+
+/* ---------- The strip ---------- */
+.strip {
+  position: relative;
+  width: var(--stripW);
+  margin: 0 auto;
+  container-type: inline-size;
+  --u: calc(100cqw / 1080);
+  background: var(--navy);
+}
+
+.page {
+  position: relative;
+  height: calc(var(--u) * 1920);
+  /* pages meet with no gap: each one's top 80u melts softly into the bottom of the page above */
+  margin-bottom: calc(var(--u) * -80);
+}
+.page:last-child { margin-bottom: 0; }
+
+/* Plates are shown whole. Only the top 80u fades in, over the bottom of the page above (smoothstep). */
+.plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  --fade-top: rgb(0 0 0 / 0.000) 0.0000%, rgb(0 0 0 / 0.043) 0.5208%, rgb(0 0 0 / 0.156) 1.0417%, rgb(0 0 0 / 0.316) 1.5625%, rgb(0 0 0 / 0.500) 2.0833%, rgb(0 0 0 / 0.684) 2.6042%, rgb(0 0 0 / 0.844) 3.1250%, rgb(0 0 0 / 0.957) 3.6458%, rgb(0 0 0 / 1.000) 4.1667%;
+  -webkit-mask-image: linear-gradient(to bottom, var(--fade-top), #000 100%);
+  mask-image: linear-gradient(to bottom, var(--fade-top), #000 100%);
+}
+.p3 .plate {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.plate-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+div.plate { overflow: hidden; } /* keeps swaying details and candle light inside their page */
+
+/* Lazy images stay invisible until decoded, so no alt text or half image flashes. */
+img.lazy:not(.ready) { visibility: hidden; }
+
+/* Text layers, placed from layout.json boxes. */
+.t, .lw-wrap {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+}
+.t-fill { width: 100%; height: 100%; }
+
+/* Light-writing: a soft-edged mask that sweeps left to right. --mp: 100 = hidden, 0 = shown. */
+.lw.writing {
+  --mp: 100;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, rgb(0 0 0 / 0.5) 50%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0) 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 40%, rgb(0 0 0 / 0.5) 50%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0) 100%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: calc(var(--mp) * 1%) 0;
+  mask-position: calc(var(--mp) * 1%) 0;
+}
+
+/* One slow glint, clipped to the lettering itself. */
+.glint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  -webkit-mask-image: var(--glint);
+  mask-image: var(--glint);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.glint i {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 28%;
+  height: 120%;
+  background: linear-gradient(100deg, rgba(255, 246, 220, 0) 0%, rgba(255, 246, 220, 0.85) 50%, rgba(255, 246, 220, 0) 100%);
+  transform: translateX(-120%);
+}
+
+/* ---------- Live text: hints ---------- */
+.hint {
+  position: absolute;
+  margin: 0;
+  z-index: 4;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+/* Quiet glass pill: readable on any artwork without shouting. */
+.hint span, .scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.34em 1.05em 0.4em;
+  border: 1px solid rgba(232, 196, 120, 0.6);
+  border-radius: 999px;
+  background: rgba(42, 22, 56, 0.42);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  backdrop-filter: blur(6px) saturate(1.15);
+  box-shadow: 0 0 1.1em rgba(255, 214, 150, 0.22), inset 0 0 0.6em rgba(255, 226, 170, 0.08);
+  color: var(--ivory);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 6px rgba(10, 14, 38, 0.7);
+}
+
+/* ---------- Buttons over artwork ---------- */
+.tap {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+.tap:disabled { cursor: default; }
+.tap:focus { outline: none; }
+.tap:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgba(217, 164, 65, 0.55), 0 0 30px rgba(255, 210, 140, 0.5);
+}
+
+/* ==========================================================================
+   Intro stage (gates + page 2)
+   ========================================================================== */
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  z-index: 40;
+  overflow: hidden;
+  touch-action: none;
+}
+.cover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+.fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+.p2-hole { position: absolute; inset: 0; background: var(--navy); }
+.p2-box, .lantern-layer, .lantern-ui { --pu: calc(100cqw / 1080); }
+.lantern-ui { pointer-events: none; }
+
+.bloom {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The held lantern. Its box is page 2's lanternHeld box; the sun lantern sits inside it,
+   scaled so that its visible area exactly fills the same box. */
+.lantern-fly {
+  position: absolute;
+  left: calc(var(--pu) * 455);
+  top: calc(var(--pu) * 1025);
+  width: calc(var(--pu) * 137);
+  height: calc(var(--pu) * 190);
+}
+.lantern-fly img { position: absolute; }
+.lf-p2 { left: 0; top: 0; width: 100%; height: 100%; }
+.lf-sun { left: -33.75%; top: -14.296%; width: 166.667%; height: 132.19%; opacity: 0; }
+.lantern-glow {
+  position: absolute;
+  left: -130%;
+  right: -130%;
+  top: -100%;
+  bottom: -100%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 150, 0.75), rgba(255, 190, 110, 0.32) 45%, rgba(255, 180, 100, 0) 100%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.lantern-btn {
+  left: calc(var(--pu) * (523.5 - 115));
+  top: calc(var(--pu) * (1120 - 115));
+  width: calc(var(--pu) * 230);
+  height: calc(var(--pu) * 230);
+  pointer-events: auto;
+  visibility: hidden;
+}
+.lantern-hint {
+  left: 0;
+  right: 0;
+  top: calc(var(--pu) * 1690);
+  font-size: max(calc(var(--pu) * 46), 16px);
+  opacity: 0;
+}
+
+/* --- Gate (art is 941 x 1672 and lines up with the 1080 x 1920 box) --- */
+.gate { --gu: calc(100cqw / 941); }
+.gate-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50.21% 59.81%; /* centre of the opening: (472.5, 1000) */
+}
+.doors { position: absolute; inset: 0; perspective: 1600px; }
+.door { position: absolute; inset: 0; }
+.door-l { transform-origin: 8.5016% 50%; }  /* hingeLeftX 80 / 941 */
+.door-r { transform-origin: 92.0298% 50%; } /* hingeRightX 866 / 941 */
+.door .shade { filter: brightness(0); opacity: 0; }
+.door .patch {
+  opacity: 0;
+  filter: brightness(0.9);
+  transform-origin: 50.159% 64.354%; /* seal centre (472, 1076) */
+  -webkit-mask-image: radial-gradient(circle calc(var(--gu) * 96) at 50.159% 64.354%, #000 75%, rgb(0 0 0 / 0) 100%);
+  mask-image: radial-gradient(circle calc(var(--gu) * 96) at 50.159% 64.354%, #000 75%, rgb(0 0 0 / 0) 100%);
+}
+
+.spill {
+  position: absolute;
+  left: calc(var(--gu) * (472.5 - 230));
+  top: calc(var(--gu) * 600);
+  width: calc(var(--gu) * 460);
+  height: calc(var(--gu) * 960);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 226, 170, 0.95), rgba(255, 205, 130, 0.5) 45%, rgba(255, 190, 110, 0) 100%);
+  opacity: 0;
+}
+.seam {
+  position: absolute;
+  left: calc(var(--gu) * (472.5 - 2));
+  top: calc(var(--gu) * 690);
+  width: calc(var(--gu) * 4);
+  height: calc(var(--gu) * 770);
+  border-radius: 99px;
+  background: linear-gradient(to bottom, rgba(255, 236, 190, 0), #ffe7b0 12%, #fff6dc 50%, #ffe7b0 88%, rgba(255, 236, 190, 0));
+  box-shadow: 0 0 calc(var(--gu) * 10) rgba(255, 214, 140, 0.95), 0 0 calc(var(--gu) * 26) rgba(255, 196, 110, 0.6);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  opacity: 0;
+}
+.flicker {
+  position: absolute;
+  width: calc(var(--gu) * 150);
+  height: calc(var(--gu) * 150);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 210, 140, 0.55), rgba(255, 190, 110, 0) 100%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.fl-l { left: calc(var(--gu) * (86 - 75)); top: calc(var(--gu) * (1468 - 75)); }
+.fl-r { left: calc(var(--gu) * (855 - 75)); top: calc(var(--gu) * (1468 - 75)); }
+.seal-glow {
+  position: absolute;
+  left: calc(var(--gu) * (472 - 170));
+  top: calc(var(--gu) * (1076 - 170));
+  width: calc(var(--gu) * 340);
+  height: calc(var(--gu) * 340);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 222, 160, 0.85), rgba(255, 200, 120, 0.35) 50%, rgba(255, 190, 110, 0) 100%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.flecks { position: absolute; inset: 0; pointer-events: none; }
+.flecks i {
+  position: absolute;
+  left: calc(var(--gu) * 472);
+  top: calc(var(--gu) * 1076);
+  border-radius: 50%;
+}
+.seal-btn {
+  left: calc(var(--gu) * (472 - 88));
+  top: calc(var(--gu) * (1076 - 88));
+  width: calc(var(--gu) * 176);
+  height: calc(var(--gu) * 176);
+}
+.seal-hint {
+  left: 0;
+  right: 0;
+  top: calc(var(--gu) * 1372);
+  font-size: max(calc(var(--gu) * 42), 15px);
+}
+
+/* ==========================================================================
+   Floating sky: sticky inside the strip so it sits above plates, below text.
+   ========================================================================== */
+.fx {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  margin-bottom: -100lvh;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+.fx.on { visibility: visible; }
+.fx canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.fx img { position: absolute; left: 0; top: 0; will-change: transform; }
+
+/* ---------- Page 3 lantern at rest ---------- */
+.p3 .lantern-fly { z-index: 3; }
+
+/* ---------- Page 6: the dates ---------- */
+.p6-lantern {
+  position: absolute;
+  z-index: 3;
+  /* lantern-flower canvas, scaled so the visible lantern is 330u wide, centred on (560, 760) */
+  left: calc(var(--u) * 315.57);
+  top: calc(var(--u) * 482.22);
+  width: calc(var(--u) * 498.97);
+  height: calc(var(--u) * 567.01);
+  pointer-events: none;
+}
+.p6-lantern img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p6-lantern .lantern-glow { left: -26.02%; right: -23.98%; top: -16%; bottom: -14%; opacity: 0.6; }
+.p6-btn {
+  left: calc(var(--u) * (560 - 170));
+  top: calc(var(--u) * (760 - 235));
+  width: calc(var(--u) * 340);
+  height: calc(var(--u) * 470);
+  border-radius: 42%;
+}
+.p6-hint {
+  left: calc(var(--u) * 40);
+  right: 0;
+  top: calc(var(--u) * 1028);
+  font-size: max(calc(var(--u) * 42), 15px);
+}
+.dates { opacity: 0; }
+.dates.revealing {
+  --mpy: 0;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 40%, rgb(0 0 0 / 0.5) 50%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0) 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 40%, rgb(0 0 0 / 0.5) 50%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0) 100%);
+  -webkit-mask-size: 100% 250%;
+  mask-size: 100% 250%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 calc(var(--mpy) * 1%);
+  mask-position: 0 calc(var(--mpy) * 1%);
+}
+.dates:focus { outline: none; }
+.dates-glow {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--u) * (572 - 420));
+  top: calc(var(--u) * (752 - 420));
+  width: calc(var(--u) * 840);
+  height: calc(var(--u) * 840);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 215, 150, 0.55), rgba(255, 200, 120, 0.2) 55%, rgba(255, 190, 110, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Pages 7 and 8: location pills ---------- */
+.loc-row {
+  position: absolute;
+  z-index: 4;
+  /* a row centred on --cx, so the pill can size to its text */
+  left: calc(var(--u) * max(0, 2 * var(--cx) - 1080));
+  right: calc(var(--u) * max(0, 1080 - 2 * var(--cx)));
+  top: calc(var(--u) * (var(--cy) - 48));
+  height: calc(var(--u) * 96);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.loc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  height: 100%;
+  padding: 0 calc(var(--u) * 42) 0 calc(var(--u) * 34);
+  border: max(1px, calc(var(--u) * 2)) solid rgba(217, 164, 65, 0.9);
+  border-radius: 999px;
+  background: rgba(42, 22, 56, 0.5);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  backdrop-filter: blur(6px) saturate(1.15);
+  box-shadow: 0 0 calc(var(--u) * 30) rgba(255, 214, 150, 0.2), inset 0 0 calc(var(--u) * 18) rgba(217, 164, 65, 0.12);
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(var(--u) * 40);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+/* Tappable area at least 44 CSS px tall, without changing the visible pill. */
+.loc::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: max(100%, 44px);
+  transform: translateY(-50%);
+}
+.loc svg { width: calc(var(--u) * 36); height: calc(var(--u) * 36); fill: var(--gold); flex: none; }
+.loc:hover { background: rgba(42, 22, 56, 0.8); border-color: var(--gold); }
+.loc:focus { outline: none; }
+.loc:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+
+/* ---------- Page 9: countdown ---------- */
+.countdown {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--u) * (563 - 300));
+  width: calc(var(--u) * 600);
+  top: calc(var(--u) * 740);
+  height: calc(var(--u) * 160);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ivory);
+  text-shadow: 0 0 0.4em rgba(10, 14, 38, 0.7);
+}
+.cd-head {
+  margin: 0 0 calc(var(--u) * 12);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--u) * 38);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.countdown.begun .cd-head { font-size: calc(var(--u) * 52); margin: 0; }
+.cd-cols { display: grid; grid-template-columns: repeat(4, calc(var(--u) * 132)); }
+.countdown.begun .cd-cols { display: none; }
+.cd-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cd-col + .cd-col::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  height: 70%;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(217, 164, 65, 0), rgba(217, 164, 65, 0.75), rgba(217, 164, 65, 0));
+}
+.cd-num {
+  font-weight: 500;
+  font-size: calc(var(--u) * 68);
+  line-height: 1.02;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  min-width: 2ch;
+  text-align: center;
+}
+.cd-lab {
+  margin-top: calc(var(--u) * 4);
+  font-size: max(calc(var(--u) * 25), 9px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: rgba(255, 248, 236, 0.82);
+}
+
+/* ==========================================================================
+   Fixed controls in the strip's column
+   ========================================================================== */
+.uicol {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: var(--stripW);
+  height: 0;
+  transform: translateX(-50%);
+  z-index: 60;
+}
+.mute {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217, 164, 65, 0.7);
+  border-radius: 50%;
+  background: rgba(42, 22, 56, 0.42);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0;
+  touch-action: manipulation;
+}
+.mute[hidden] { display: none; }
+.mute svg { width: 22px; height: 22px; fill: var(--ivory); }
+.mute svg .w { fill: none; stroke: var(--ivory); stroke-width: 1.6; stroke-linecap: round; }
+.mute .ic-off { display: none; }
+.mute[aria-pressed="true"] .ic-on { display: none; }
+.mute[aria-pressed="true"] .ic-off { display: block; }
+.mute:focus { outline: none; }
+.mute:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  top: calc(100svh - env(safe-area-inset-bottom, 0px) - 56px);
+  top: calc(100dvh - env(safe-area-inset-bottom, 0px) - 56px);
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-style: italic;
+  opacity: 0;
+  pointer-events: none;
+}
+.scroll-cue[hidden] { display: none; }
+.scroll-cue svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cue 1.8s ease-in-out infinite;
+}
+@keyframes cue { 50% { transform: translateY(3px); } }
+
+/* ---------- Living details: swaying copies of parts of the artwork, and candle light ---------- */
+.sway {
+  position: absolute;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  will-change: transform;
+}
+.flame {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 226, 160, 0.9), rgba(255, 190, 100, 0.35) 45%, rgba(255, 170, 90, 0) 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-lantern, .scroll-cue svg { animation: none; }
+}

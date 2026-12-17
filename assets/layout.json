@@ -1,0 +1,273 @@
+{
+ "unit": "1 unit = 1/1080 of the strip width. All boxes are [x, y, w, h] from the top-left of their own 1080x1920 page.",
+ "page": [
+  1080,
+  1920
+ ],
+ "pagePitch": 2120,
+ "bridge": {
+  "size": [
+   1080,
+   680
+  ],
+  "topWithinPage": 1590,
+  "note": "bridge-N-(N+1) sits behind the plates, starting at y=1590 of page N"
+ },
+ "plateFeather": {
+  "top": 150,
+  "bottom": 330
+ },
+ "gate": {
+  "size": [
+   941,
+   1672
+  ],
+  "seam": 472.5,
+  "hingeLeftX": 80,
+  "hingeRightX": 866,
+  "sealCentre": [
+   472,
+   1076
+  ],
+  "sealRadius": 70
+ },
+ "page2": {
+  "lanternHeld": [
+   455,
+   1025,
+   137,
+   190
+  ],
+  "handsCentre": [
+   523,
+   1205
+  ]
+ },
+ "page3": {
+  "lanternRest": {
+   "centre": [
+    590,
+    1453
+   ],
+   "width": 100,
+   "rotation": 14
+  },
+  "handsCentre": [
+   548,
+   1625
+  ]
+ },
+ "page6": {
+  "lanternRest": {
+   "centre": [
+    560,
+    760
+   ],
+   "width": 330
+  }
+ },
+ "text": {
+  "p3": {
+   "kicker": [
+    320,
+    605,
+    445,
+    60
+   ],
+   "names": [
+    45,
+    710,
+    980,
+    215
+   ]
+  },
+  "p4": {
+   "bismillah": [
+    315,
+    75,
+    450,
+    115
+   ],
+   "blessing-1": [
+    205,
+    205,
+    670,
+    135
+   ],
+   "blessing-2": [
+    205,
+    385,
+    670,
+    135
+   ],
+   "grandparents-1": [
+    210,
+    585,
+    635,
+    195
+   ],
+   "grandparents-2": [
+    210,
+    832,
+    635,
+    143
+   ]
+  },
+  "p5": {
+   "invite": [
+    185,
+    235,
+    710,
+    105
+   ],
+   "groom": [
+    180,
+    385,
+    700,
+    240
+   ],
+   "groom-parents": [
+    150,
+    640,
+    750,
+    45
+   ],
+   "ampersand": [
+    685,
+    700,
+    100,
+    125
+   ],
+   "bride": [
+    285,
+    825,
+    465,
+    275
+   ],
+   "bride-parents": [
+    205,
+    1120,
+    635,
+    45
+   ]
+  },
+  "p6": {
+   "dates": [
+    265,
+    505,
+    615,
+    495
+   ]
+  },
+  "p7": {
+   "title": [
+    380,
+    280,
+    575,
+    285
+   ],
+   "date": [
+    320,
+    590,
+    625,
+    115
+   ],
+   "time": [
+    345,
+    740,
+    545,
+    55
+   ],
+   "at": [
+    565,
+    825,
+    85,
+    50
+   ],
+   "venue": [
+    250,
+    888,
+    715,
+    57
+   ]
+  },
+  "p8": {
+   "title": [
+    400,
+    250,
+    570,
+    275
+   ],
+   "date": [
+    310,
+    578,
+    460,
+    127
+   ],
+   "time": [
+    275,
+    755,
+    530,
+    60
+   ],
+   "at": [
+    485,
+    872,
+    110,
+    68
+   ],
+   "venue": [
+    228,
+    955,
+    627,
+    65
+   ]
+  },
+  "p9": {
+   "regards": [
+    440,
+    425,
+    255,
+    60
+   ],
+   "families": [
+    95,
+    505,
+    935,
+    190
+   ],
+   "credit": [
+    130,
+    1220,
+    285,
+    40
+   ]
+  }
+ },
+ "sprites": {
+  "lantern-sun": {
+   "canvas": [
+    400,
+    440
+   ],
+   "visible": [
+    81,
+    44,
+    240,
+    340
+   ]
+  },
+  "lantern-flower": {
+   "canvas": [
+    440,
+    500
+   ],
+   "visible": [
+    70,
+    30,
+    291,
+    430
+   ]
+  }
+ }
+}
