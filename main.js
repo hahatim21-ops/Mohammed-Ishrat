@@ -471,7 +471,7 @@ function releaseLantern() {
       .to(stage, { opacity: 0, duration: 1.2, ease: "sine.inOut" }, 0.4)
       .to(lanternFly, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 1.3)
       .to(p3kicker, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 1.5)
-      .to("#p3wm", { opacity: 0.85, duration: 0.8, ease: "sine.inOut" }, 1.5)
+      .to("#p3wm", { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 1.5)
       .to(p3names, { opacity: 1, duration: 1, ease: "sine.inOut" }, 1.8);
     return;
   }
@@ -515,7 +515,7 @@ function releaseLantern() {
     // 6. bloom clears, then the words arrive
     .to(bloom, { opacity: 0, duration: 1.3, ease: "sine.inOut" }, 2.35)
     .fromTo(p3kicker, { opacity: 0, y: 14 * s3 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, 3.3)
-    .to("#p3wm", { opacity: 0.85, duration: 1.0, ease: "sine.out" }, 3.3);
+    .to("#p3wm", { opacity: 1, duration: 1.0, ease: "sine.out" }, 3.3);
   writeWithLight(lanternTl, p3names, p3glint, 3.7);
 }
 

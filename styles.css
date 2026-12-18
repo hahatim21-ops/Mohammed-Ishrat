@@ -200,11 +200,8 @@ img.lazy:not(.ready) { visibility: hidden; }
   transform: translateX(-120%);
 }
 
-/* @BESPOKEDESIGNS._ watermark, repeated on every page (page 9 carries the original credit). */
-.wm { opacity: 0.85; pointer-events: none; }
-.wm-gate, .wm-p2 { position: absolute; z-index: 2; }
-.wm-gate { left: calc(var(--gu) * 348.5); top: calc(var(--gu) * 175); width: calc(var(--gu) * 248); height: calc(var(--gu) * 35); }
-.wm-p2 { left: calc(var(--pu) * 397.5); top: calc(var(--pu) * 40); width: calc(var(--pu) * 285); height: calc(var(--pu) * 40); }
+/* @BESPOKEDESIGNS._ watermark on pages 3-8, where the designer placed it (page 9 carries the original credit). */
+.wm { pointer-events: none; }
 
 /* ---------- Live text: hints ---------- */
 .hint {
